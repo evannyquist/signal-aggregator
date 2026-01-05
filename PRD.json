@@ -1,0 +1,137 @@
+{
+  "project": "Signal Aggregator MVP",
+  "description": "Prediction market signal aggregator for Polymarket/Kalshi traders",
+  "userStories": [
+    {
+      "id": "US-001",
+      "priority": 1,
+      "title": "Project Setup",
+      "description": "Initialize Next.js 14 with App Router, Tailwind CSS dark theme, and Recharts. Create folder structure for components, lib, and data.",
+      "acceptanceCriteria": [
+        "Next.js 14 app runs with npm run dev",
+        "Tailwind configured with dark theme defaults",
+        "Recharts installed",
+        "Basic folder structure exists"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-002",
+      "priority": 2,
+      "title": "Mock Data Generator",
+      "description": "Create a mock data generator that produces 30+ realistic signals with types: arbitrage, whale, sharp_move. Use real market names from elections, sports, crypto.",
+      "acceptanceCriteria": [
+        "Function generates 30+ signals",
+        "Each signal has: id, type, market, platforms, odds, edge, timestamp, backtestWinRate, followersCount, historicalOdds (7 days)",
+        "Market names are realistic (Trump election, Bitcoin price, NFL games)",
+        "Data exports correctly for use in components"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-003",
+      "priority": 3,
+      "title": "Landing Page",
+      "description": "Build landing page at / with dark trading terminal aesthetic. Include headline, value prop, and email waitlist signup storing to localStorage.",
+      "acceptanceCriteria": [
+        "Page renders at /",
+        "Dark theme with blacks/grays and cyan or green accent",
+        "Email input captures to localStorage",
+        "Shows waitlist position after signup",
+        "Mobile responsive"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-004",
+      "priority": 4,
+      "title": "Signal Card Component",
+      "description": "Create reusable SignalCard component displaying: signal type badge, market name, odds from both platforms, edge percentage, timestamp, and action buttons linking to Polymarket/Kalshi.",
+      "acceptanceCriteria": [
+        "Component accepts signal data as props",
+        "Displays type with colored badge (arb=green, whale=blue, sharp=orange)",
+        "Shows odds comparison between platforms",
+        "Edge % prominently displayed",
+        "Relative timestamp (e.g., '5 min ago')",
+        "Mono-spaced font for numbers",
+        "Hover state with subtle animation"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-005",
+      "priority": 5,
+      "title": "Dashboard Page",
+      "description": "Build dashboard at /dashboard showing signal feed with all mock signals in a scrollable grid/list layout.",
+      "acceptanceCriteria": [
+        "Page renders at /dashboard",
+        "Displays 30+ signals using SignalCard",
+        "Filter tabs for signal types (All, Arbitrage, Whale, Sharp Move)",
+        "Signals sorted by timestamp (newest first)",
+        "Dark theme consistent with landing page",
+        "Mobile responsive grid"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-006",
+      "priority": 6,
+      "title": "Signal Detail Page",
+      "description": "Build signal detail page at /signal/[id] showing full market info, 7-day historical odds chart, backtest stats, and follower count.",
+      "acceptanceCriteria": [
+        "Dynamic route works for any signal ID",
+        "Displays full market description",
+        "Recharts line chart showing 7-day odds history for both platforms",
+        "Backtest win rate displayed prominently",
+        "Follower count shown",
+        "Back button to dashboard",
+        "404 handling for invalid IDs"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-007",
+      "priority": 7,
+      "title": "Settings Page",
+      "description": "Build settings page at /settings with UI controls for signal preferences (non-functional is OK).",
+      "acceptanceCriteria": [
+        "Page renders at /settings",
+        "Toggle switches for each signal type",
+        "Slider for minimum edge threshold (2-10%)",
+        "Notification preference toggles (Email, Push, SMS)",
+        "Save button (can be non-functional)",
+        "Consistent dark theme"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-008",
+      "priority": 8,
+      "title": "Navigation and Polish",
+      "description": "Add global navigation header, ensure all routes link correctly, add loading states, and polish overall UX.",
+      "acceptanceCriteria": [
+        "Header nav on all pages with logo and links",
+        "All internal links work correctly",
+        "Loading states for data fetching",
+        "Consistent spacing and typography",
+        "No console errors",
+        "Favicon added"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-009",
+      "priority": 9,
+      "title": "Deployment Readiness",
+      "description": "Ensure app is ready for Vercel deployment with README instructions.",
+      "acceptanceCriteria": [
+        "npm run build succeeds with no errors",
+        "npm run lint passes",
+        "README includes: project description, setup instructions, deployment steps",
+        "Environment variables documented (if any)",
+        "All pages tested in production build"
+      ],
+      "passes": false
+    }
+  ]
+}
